@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Boutique En Ligne</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* HEADER */
+
+header{
+    background:#111;
+    color:white;
+    padding:20px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header h1{
+    margin-bottom:10px;
+}
+
+/* PANIER */
+
+.cart-icon{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:1000;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:40px auto;
+}
+
+/* PRODUITS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h2{
+    margin-bottom:10px;
+}
+
+.description{
+    color:#555;
+    margin-bottom:15px;
+}
+
+.price{
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:14px;
+    background:#111;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:black;
+}
+
+/* PANIER BOX */
+
+.cart-box{
+    position:fixed;
+    right:-100%;
+    top:0;
+    width:350px;
+    height:100%;
+    background:white;
+    box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+    padding:20px;
+    transition:0.4s;
+    overflow:auto;
+    z-index:2000;
+}
+
+.cart-box.active{
+    right:0;
+}
+
+.cart-box h2{
+    margin-bottom:20px;
+}
+
+.cart-item{
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+.total{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.whatsapp-btn{
+    display:block;
+    text-align:center;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    margin-top:20px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.close-cart{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    margin-top:15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .cart-box{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🛍 Ma Boutique En Ligne</h1>
+    <p>Vos produits préférés à petit prix</p>
+</header>
+
+<!-- ICONE PANIER -->
+
+<div class="cart-icon" onclick="openCart()">
+    🛒 Panier (<span id="cart-count">0</span>)
+</div>
+
+<!-- PRODUITS -->
+
+<div class="container">
+
+    <div class="products">
+
+        <!-- PRODUIT 1 -->
+
+        <div class="card">
+            <img src="Img (6).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Chaussure Nike</h2>
+
+                <p class="description">
+                    Chaussure confortable et moderne.
+                </p>
+
+                <p class="price">15000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Chaussure Nike',15000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 2 -->
+
+        <div class="card">
+            <img src="Img (1).jpg" alt="">
+
+            <div class="card-content">
+                <h2>T-Shirt Fashion</h2>
+
+                <p class="description">
+                    T-shirt élégant et stylé.
+                </p>
+
+                <p class="price">8000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('T-Shirt Fashion',8000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 3 -->
+
+        <div class="card">
+            <img src="Img (2).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Montre Luxe</h2>
+
+                <p class="description">
+                    Montre premium très élégante.
+                </p>
+
+                <p class="price">20000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Montre Luxe',20000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 4 -->
+
+        <div class="card">
+            <img src="AP (2).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Sac Fashion</h2>
+
+                <p class="description">
+                    Sac moderne et chic.
+                </p>
+
+                <p class="price">12000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Sac Fashion',12000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 5 -->
+
+        <div class="card">
+            <img src="CA.jpg" alt="">
+
+            <div class="card-content">
+                <h2>Casquette</h2>
+
+                <p class="description">
+                    Casquette stylée et confortable.
+                </p>
+
+                <p class="price">5000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Casquette',5000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="AP (1).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Console de Jeux</h2>
+
+                <p class="description">
+                    aventure, sport, course, combat, etc.
+                </p>
+
+                <p class="price">5000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Casquette',5000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="AP (3).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Bascket</h2>
+
+                <p class="description">
+                    aventure, sport, course.
+                </p>
+
+                <p class="price">5000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Casquette',5000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="b.jpeg" alt="">
+
+            <div class="card-content">
+                <h2>Boucle d'Oreille</h2>
+
+                <p class="description">
+                    Beauté et l'élégance.
+                </p>
+
+                <p class="price">6000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Casquette',5000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+
+        
+        <div class="card">
+            <img src="BAS (1).jpg" alt="">
+
+            <div class="card-content">
+                <h2>Bascket</h2>
+
+                <p class="description">
+                    Confortable pour la course
+                </p>
+
+                <p class="price">13000 FCFA</p>
+
+                <button class="btn"
+                onclick="addToCart('Jean Premium',13000)">
+                Ajouter au panier
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+
+
+        <!-- PRODUIT 6 -->
+
+       
+
+<!-- PANIER -->
+
+<div class="cart-box" id="cartBox">
+
+    <h2>🛒 Votre Panier</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="total">
+        Total : <span id="total">0</span> FCFA
+    </div>
+
+    <!-- WHATSAPP -->
+
+    <a id="whatsapp-order"
+       class="whatsapp-btn"
+       target="_blank">
+       Commander sur WhatsApp
+    </a>
+
+    <button class="close-cart" onclick="closeCart()">
+        Fermer
+    </button>
+
+</div>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+
+    cart.push({name, price});
+
+    total += price;
+
+    updateCart();
+}
+
+function updateCart(){
+
+    let cartItems = document.getElementById("cart-items");
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item)=>{
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <h4>${item.name}</h4>
+                <p>${item.price} FCFA</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("cart-count").innerText = cart.length;
+
+    let message = "Bonjour, je veux commander :%0A%0A";
+
+    cart.forEach((item)=>{
+        message += `- ${item.name} : ${item.price} FCFA%0A`;
+    });
+
+    message += `%0ATotal : ${total} FCFA`;
+
+    document.getElementById("whatsapp-order").href =
+    `https://wa.me/2290141455148?text=${message}`;
+}
+
+function openCart(){
+
+    document.getElementById("cartBox")
+    .classList.add("active");
+}
+
+function closeCart(){
+
+    document.getElementById("cartBox")
+    .classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
